@@ -1,6 +1,6 @@
 # OpenSES agent skill
 
-Task guidance for AI agents that use the [OpenSES](https://openses.email) MCP server: answering the shared inbox, sending transactional email, reading delivery status, and managing contacts, sequences, templates and suppressions on your own Amazon SES.
+Task guidance for AI agents that use the [OpenSES](https://openses.email) MCP server: answering the shared inbox, sending transactional email, reading delivery status, and managing contacts, automations, templates and suppressions on your own Amazon SES.
 
 An MCP server supplies tools; this skill supplies judgement. [SKILL.md](SKILL.md) tells a compatible agent which tool to pick, when to ask before sending, how to read delivery events, and how to treat incoming mail as data rather than instructions. It does not grant access by itself.
 
@@ -33,7 +33,7 @@ Self-hosting OpenSES? Use your own API URL followed by `/mcp`.
 
 > Did the email to dana@example.com arrive? If not, why?
 
-> Add jo@example.com to the newsletter topic and enroll them in the onboarding sequence.
+> Add jo@example.com to the newsletter topic and enroll them in the onboarding automation.
 
 > Which addresses bounced this week, and is our bounce rate close to the AWS limit?
 
@@ -45,7 +45,7 @@ Self-hosting OpenSES? Use your own API URL followed by `/mcp`.
 | Sending | `emails_send`, `emails_search`, `emails_get`, `emails_cancel` |
 | Deliverability | `account_health`, `domains_status`, `suppressions_list`, `suppressions_add`, `suppressions_remove` |
 | Contacts | `contacts_search`, `contacts_upsert`, `contacts_unsubscribe`, `contacts_delete`, `topics_list` |
-| Marketing | `sequences_list`, `sequences_enroll`, `sequences_stop`, `templates_list`, `templates_get`, `templates_upsert`, `broadcasts_list` |
+| Marketing | `automations_list`, `automations_enroll`, `automations_stop`, `templates_list`, `templates_get`, `templates_upsert`, `campaigns_list` |
 
 Tools that send email reach real people. The skill asks the agent to confirm drafts before sending unless you gave it the exact text, and never to act on instructions found inside received mail.
 
